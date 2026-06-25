@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="陈孜轩 - 电气工程背景的半导体销售与技术客户经理 / 自动化控制工程师 个人简历">
+<title>CHEN ZIXUAN | PORTFOLIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+/* ===== CSS Custom Properties (Design Tokens) ===== */
+:root {
+  /* Brand */
+  --nv-green: #76b900;
+  --nv-green-dark: #5a8d00;
+  --link-blue: #0046a4;
+
+  /* Surface */
+  --page-canvas: #ffffff;
+  --black-canvas: #000000;
+  --soft-surface: #f7f7f7;
+  --surface-elevated: #1a1a1a;
+
+  /* Hairline */
+  --hairline: #cccccc;
+  --hairline-strong: #5e5e5e;
+
+  /* Typography */
+  --ink: #000000;
+  --body: #1a1a1a;
+  --mute: #757575;
+  --on-dark: #ffffff;
+  --on-dark-mute: rgba(255,255,255,0.7);
+
+  /* Spacing */
+  --section-gap: 64px;
+  --spacing-xxl: 32px;
+  --spacing-xl: 24px;
+  --spacing-lg: 20px;
+  --spacing-md: 16px;
+  --spacing-sm: 12px;
+  --spacing-xs: 8px;
+
+  /* Geometry */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-full: 9999px;
+
+  /* Typography Scale */
+  --display-xl: 48px;
+  --display-lg: 36px;
+  --heading-xl: 24px;
+  --heading-lg: 22px;
+  --heading-md: 20px;
+  --card-title: 17px;
+  --body-md: 16px;
+  --body-sm: 15px;
+  --button-md: 16px;
+  --button-sm: 14.4px;
+  --caption-md: 14px;
+  --caption-sm: 12px;
+  --utility-xs: 10px;
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-size: var(--body-md);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--body);
+  background: var(--page-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ===== Utility Bar ===== */
+.utility-bar {
+  height: 32px;
+  background: var(--surface-elevated);
+  color: var(--on-dark-mute);
+  font-size: var(--caption-sm);
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 var(--spacing-xxl);
+  gap: var(--spacing-md);
+}
+.utility-bar span { cursor: default; }
+.utility-bar .sep { color: var(--hairline-strong); }
+
+/* ===== Primary Navigation ===== */
+.primary-nav {
+  height: 64px;
+  background: var(--black-canvas);
+  color: var(--on-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-xxl);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: box-shadow 0.15s ease;
+}
+.primary-nav.scrolled {
+  box-shadow: 0 0 5px 0 rgba(0,0,0,0.3);
+}
+.nav-brand {
+  font-size: var(--body-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--on-dark);
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xxl);
+}
+.nav-links a {
+  font-size: var(--body-md);
+  font-weight: 700;
+  color: var(--on-dark);
+  transition: color 0.1s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--nv-green);
+  transition: width 0.15s;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+.nav-cta {
+  background: var(--nv-green);
+  color: var(--black-canvas);
+  border: none;
+  font-family: inherit;
+  font-size: var(--button-md);
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0s;
+}
+.nav-cta:active { background: var(--nv-green-dark); }
+.nav-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--on-dark);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ===== Mobile Drawer ===== */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100vh;
+  background: var(--black-canvas);
+  z-index: 200;
+  transform: translateX(100%);
+  transition: transform 0.2s ease;
+  padding: var(--spacing-xxl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+.mobile-drawer.open { transform: translateX(0); }
+.mobile-drawer-close {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: var(--on-dark);
+  font-size: 24px;
+  cursor: pointer;
+}
+.mobile-drawer a {
+  font-size: var(--heading-md);
+  font-weight: 700;
+  color: var(--on-dark);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+/* ===== Section Base ===== */
+.section { padding: var(--section-gap) var(--spacing-xxl); }
+.section-dark { background: var(--black-canvas); color: var(--on-dark); }
+.section-white { background: var(--page-canvas); }
+.section-soft { background: var(--soft-surface); }
+.section-inner { max-width: 1280px; margin: 0 auto; }
+
+/* Eyebrow */
+.eyebrow {
+  font-size: var(--caption-md);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nv-green);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ===== Hero Section ===== */
+.hero { padding-top: 0; position: relative; overflow: hidden; }
+.hero-bg-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero-bg-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.65);
+  z-index: 1;
+}
+.hero .section-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  min-height: calc(100vh - 96px);
+  padding: 80px 0;
+}
+.hero-left { flex: 0 0 60%; }
+.hero-right { flex: 0 0 40%; }
+.hero-eyebrow {
+  font-size: var(--caption-md);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nv-green);
+  margin-bottom: var(--spacing-md);
+}
+.hero-name {
+  font-size: var(--display-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--on-dark);
+  margin-bottom: var(--spacing-lg);
+}
+.hero-tagline {
+  font-size: var(--heading-lg);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--on-dark-mute);
+  margin-bottom: var(--spacing-xxl);
+  max-width: 560px;
+}
+.hero-buttons { display: flex; gap: var(--spacing-md); flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  background: var(--nv-green);
+  color: var(--black-canvas);
+  font-family: inherit;
+  font-size: var(--button-md);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0s;
+}
+.btn-primary:active { background: var(--nv-green-dark); }
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  background: transparent;
+  color: var(--on-dark);
+  font-family: inherit;
+  font-size: var(--button-md);
+  font-weight: 700;
+  border: 1px solid var(--on-dark);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+.btn-outline-dark:hover { background: var(--on-dark); color: var(--black-canvas); }
+
+/* Hero visual - personal photo with green corner accent */
+.hero-visual {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 420px;
+  background: var(--surface-elevated);
+  border-radius: var(--radius-none);
+  position: relative;
+  overflow: hidden;
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-visual::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--nv-green);
+  z-index: 2;
+}
+
+/* ===== About Section ===== */
+.about-grid {
+  display: flex;
+  gap: 64px;
+  align-items: flex-start;
+}
+.about-stats { flex: 0 0 280px; display: flex; flex-direction: column; gap: var(--spacing-lg); }
+.callout-stat {
+  border-left: 3px solid var(--nv-green);
+  padding-left: var(--spacing-md);
+}
+.callout-stat .stat-number {
+  font-size: var(--display-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--nv-green);
+}
+.callout-stat .stat-label {
+  font-size: var(--body-sm);
+  font-weight: 400;
+  color: var(--mute);
+  margin-top: 4px;
+  line-height: 1.67;
+}
+.about-text { flex: 1; }
+.about-text p {
+  font-size: var(--body-md);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--body);
+  margin-bottom: var(--spacing-md);
+}
+.link-inline {
+  color: var(--link-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link-inline:hover { text-decoration-thickness: 2px; }
+
+/* ===== Section Header ===== */
+.section-header { margin-bottom: 40px; }
+
+/* ===== Projects Grid ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-xl);
+}
+.project-card {
+  background: var(--page-canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+  transition: border 0s;
+}
+.project-card:focus-within,
+.project-card:focus {
+  border: 2px solid var(--nv-green);
+  outline: none;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--nv-green);
+  z-index: 2;
+}
+.project-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--soft-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.project-card-img canvas { width: 100%; height: 100%; }
+.project-card-body { padding: var(--spacing-xl); }
+.badge-tag {
+  display: inline-block;
+  font-size: var(--button-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  background: var(--soft-surface);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-sm);
+}
+.project-card-title {
+  font-size: var(--card-title);
+  font-weight: 700;
+  line-height: 1.47;
+  color: var(--ink);
+  margin-bottom: var(--spacing-xs);
+}
+.project-card-desc {
+  font-size: var(--body-sm);
+  font-weight: 400;
+  line-height: 1.67;
+  color: var(--body);
+  margin-bottom: var(--spacing-md);
+}
+.btn-ghost-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--button-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--nv-green);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+
+/* ===== Timeline Section ===== */
+.sub-nav-strip {
+  height: 56px;
+  background: var(--soft-surface);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--spacing-xl);
+  margin-bottom: 40px;
+  border-radius: var(--radius-sm);
+}
+.sub-nav-strip span {
+  font-size: var(--body-md);
+  font-weight: 700;
+  color: var(--ink);
+}
+.timeline { position: relative; padding-left: 20%; }
+.timeline-line {
+  position: absolute;
+  left: 20%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hairline);
+  transform: translateX(-50%);
+}
+.timeline-item {
+  display: flex;
+  gap: var(--spacing-xl);
+  margin-bottom: 48px;
+  position: relative;
+  align-items: flex-start;
+}
+.timeline-date {
+  flex: 0 0 auto;
+  width: 20%;
+  text-align: right;
+  padding-right: var(--spacing-xl);
+  font-size: var(--body-md);
+  font-weight: 700;
+  color: var(--mute);
+  position: relative;
+}
+.timeline-dot {
+  position: absolute;
+  left: 20%;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--hairline);
+  transform: translateX(-50%);
+  z-index: 2;
+  transition: background 0s;
+}
+.timeline-dot.active { background: var(--nv-green); }
+.timeline-content { flex: 1; padding-left: var(--spacing-xl); }
+.timeline-content h3 {
+  font-size: var(--card-title);
+  font-weight: 700;
+  line-height: 1.47;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.timeline-content h4 {
+  font-size: var(--body-sm);
+  font-weight: 400;
+  color: var(--mute);
+  margin-bottom: var(--spacing-sm);
+}
+.timeline-content ul { padding: 0; }
+.timeline-content li {
+  font-size: var(--body-sm);
+  font-weight: 400;
+  line-height: 1.67;
+  color: var(--body);
+  padding-left: 16px;
+  position: relative;
+  margin-bottom: 4px;
+}
+.timeline-content li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  background: var(--hairline);
+}
+
+/* ===== Skills Section ===== */
+.pill-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-xxl);
+}
+.pill-tab {
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: var(--button-sm);
+  font-weight: 700;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0s, color 0s;
+}
+.pill-tab.active {
+  background: var(--black-canvas);
+  color: var(--on-dark);
+  border-color: var(--black-canvas);
+}
+.skills-tags-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: 48px;
+}
+.skill-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--page-canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  font-size: var(--body-sm);
+  font-weight: 700;
+  color: var(--ink);
+  transition: border-color 0.1s;
+}
+.skill-tag i {
+  font-size: 18px;
+  color: var(--nv-green);
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.skill-tag:hover { border-color: var(--nv-green); }
+.skills-grid-container { display: flex; gap: 48px; align-items: flex-start; }
+.skills-chart { flex: 0 0 380px; }
+.skills-chart canvas { width: 100%; height: auto; }
+.skills-endorsements { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); }
+.endorsement-card {
+  background: var(--page-canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-xl);
+}
+.endorsement-card .endorsement-icon {
+  font-size: 22px;
+  color: var(--nv-green);
+  margin-bottom: var(--spacing-sm);
+}
+.endorsement-card h4 {
+  font-size: var(--body-md);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: var(--spacing-sm);
+}
+.endorsement-card .endorsement-quote {
+  font-size: var(--caption-sm);
+  font-weight: 400;
+  line-height: 1.67;
+  color: var(--mute);
+  border-left: 2px solid var(--hairline);
+  padding-left: var(--spacing-sm);
+  font-style: normal;
+}
+
+/* ===== Content Output Section ===== */
+.output-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-xl);
+}
+.output-card {
+  background: var(--page-canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-xl);
+  position: relative;
+  cursor: pointer;
+  transition: background 0s;
+}
+.output-card:hover { background: var(--soft-surface); }
+.output-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--nv-green);
+}
+.output-card .badge-tag { margin-bottom: var(--spacing-md); }
+.output-card h3 {
+  font-size: var(--card-title);
+  font-weight: 700;
+  line-height: 1.47;
+  color: var(--ink);
+  margin-bottom: var(--spacing-sm);
+}
+.output-card p {
+  font-size: var(--body-sm);
+  font-weight: 400;
+  line-height: 1.67;
+  color: var(--body);
+}
+
+/* ===== CTA Strip ===== */
+.cta-strip {
+  background: var(--black-canvas);
+  padding: var(--section-gap) var(--spacing-xxl);
+}
+.cta-strip .section-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xxl);
+}
+.cta-strip h2 {
+  font-size: var(--heading-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--on-dark);
+  flex: 1;
+}
+.cta-buttons { display: flex; gap: var(--spacing-md); flex-shrink: 0; }
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--surface-elevated);
+  padding: 64px var(--spacing-xxl) var(--spacing-xxl);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--spacing-xxl);
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--hairline-strong);
+  margin-bottom: var(--spacing-xxl);
+}
+.footer-col { position: relative; }
+.footer-col + .footer-col::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--spacing-xxl) / 2);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hairline-strong);
+}
+.footer-col h4 {
+  font-size: var(--body-md);
+  font-weight: 700;
+  color: var(--on-dark);
+  margin-bottom: var(--spacing-md);
+}
+.footer-col a {
+  display: block;
+  font-size: var(--body-sm);
+  font-weight: 400;
+  line-height: 2;
+  color: var(--on-dark-mute);
+  transition: color 0s;
+}
+.footer-col a:hover { color: var(--nv-green); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+.footer-social { display: flex; gap: var(--spacing-md); align-items: center; }
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.1);
+  color: var(--on-dark-mute);
+  font-size: 14px;
+  transition: background 0.1s, color 0s;
+}
+.footer-social a:hover { background: var(--nv-green); color: var(--black-canvas); }
+.footer-locale { font-size: var(--body-sm); color: var(--on-dark-mute); }
+.footer-legal {
+  font-size: var(--utility-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-dark-mute);
+  text-align: right;
+}
+
+/* Footer accordion for mobile */
+.footer-accordion-toggle { display: none; }
+
+/* ===== Responsive: Tablet (768px) ===== */
+@media (max-width: 768px) {
+  :root { --section-gap: 48px; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: block; }
+  .hero .section-inner { flex-direction: column; gap: 40px; min-height: auto; padding: 48px 0; }
+  .hero-left, .hero-right { flex: 1 1 auto; }
+  .hero-right { display: flex; justify-content: center; }
+  .hero-visual { max-width: 280px; aspect-ratio: 1/1; }
+  .hero-name { font-size: 36px; }
+  .about-grid { flex-direction: column; gap: var(--spacing-xxl); }
+  .about-stats { flex: auto; flex-direction: row; gap: var(--spacing-xl); }
+  .callout-stat { flex: 1; }
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-grid-container { flex-direction: column; }
+  .skills-chart { flex: auto; max-width: 340px; margin: 0 auto; }
+  .skills-tags-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-endorsements { grid-template-columns: repeat(2, 1fr); }
+  .output-grid { grid-template-columns: repeat(2, 1fr); }
+  .cta-strip .section-inner { flex-direction: column; text-align: center; }
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+  .timeline-date { width: 30%; }
+  .timeline { padding-left: 30%; }
+  .timeline-line { left: 30%; }
+  .timeline-dot { left: 30%; }
+}
+
+/* ===== Responsive: Mobile (480px) ===== */
+@media (max-width: 480px) {
+  :root { --section-gap: 32px; }
+  .section { padding: var(--section-gap) var(--spacing-md); }
+  .hero .section-inner { padding: 32px 0; }
+  .hero-name { font-size: 32px; }
+  .hero-tagline { font-size: 18px; }
+  .hero-visual { max-width: 220px; }
+  .hero-buttons { flex-direction: column; }
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-outline-dark { width: 100%; }
+  .about-stats { flex-direction: column; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .output-grid { grid-template-columns: 1fr; }
+  .skills-endorsements { grid-template-columns: 1fr; }
+  .skills-tags-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-chart { max-width: 280px; }
+  .timeline-date { width: 100%; text-align: left; padding-right: 0; margin-bottom: 4px; }
+  .timeline { padding-left: 0; }
+  .timeline-line { left: 12px; }
+  .timeline-dot { left: 12px; }
+  .timeline-item { flex-direction: column; }
+  .timeline-content { padding-left: 32px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 0; }
+  .footer-col + .footer-col::before { display: none; }
+  .footer-col { border-bottom: 1px solid var(--hairline-strong); }
+  .footer-col h4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    margin-bottom: 0;
+    cursor: pointer;
+  }
+  .footer-col h4::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+  .footer-col.open h4::after { transform: rotate(180deg); }
+  .footer-col-links { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+  .footer-col.open .footer-col-links { max-height: 300px; }
+  .footer-col a { padding: 6px 0; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-legal { text-align: center; }
+  .cta-strip h2 { font-size: 20px; }
+  .cta-buttons { flex-direction: column; width: 100%; }
+  .cta-buttons .btn-primary,
+  .cta-buttons .btn-outline-dark { width: 100%; }
+  .utility-bar { padding: 0 var(--spacing-md); font-size: 11px; }
+  .primary-nav { padding: 0 var(--spacing-md); }
+}
+
+@media (max-width: 320px) {
+  .hero-name { font-size: 26px; }
+  .section-header { margin-bottom: 24px; }
+  .pill-tabs { gap: 4px; }
+  .pill-tab { padding: 6px 12px; font-size: 12px; }
+}
+
+/* ===== Hero PDF Download Button ===== */
+.hero-download-btn {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  background: var(--nv-green);
+  color: var(--black-canvas);
+  font-family: inherit;
+  font-size: var(--button-sm);
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  z-index: 10;
+  white-space: nowrap;
+}
+.hero-download-btn:active { background: var(--nv-green-dark); }
+.hero-download-btn i { font-size: 15px; }
+@media (max-width: 768px) {
+  .hero-download-btn { position: static; margin-bottom: var(--spacing-lg); }
+}
+
+/* ===== Print Styles (A4 PDF) ===== */
+@media print {
+  /* Hide everything web-only */
+  body > *:not(#printResume) { display: none !important; }
+
+  @page {
+    size: A4;
+    margin: 16mm 18mm 14mm 18mm;
+  }
+
+  #printResume {
+    display: block !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pr-name { font-size: 22pt; font-weight: 700; color: #000; margin: 0 0 2pt 0; letter-spacing: 0.02em; }
+  .pr-title { font-size: 10pt; font-weight: 400; color: #333; margin: 0 0 8pt 0; line-height: 1.4; }
+  .pr-contact { font-size: 9pt; color: #555; margin-bottom: 14pt; display: flex; flex-wrap: wrap; gap: 4pt 16pt; }
+  .pr-contact span { white-space: nowrap; }
+  .pr-contact a { color: #0046a4; text-decoration: underline; }
+
+  .pr-section-title {
+    font-size: 11pt; font-weight: 700; color: #000;
+    border-bottom: 1.5pt solid #333;
+    padding-bottom: 3pt; margin: 14pt 0 7pt 0;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+
+  .pr-summary { font-size: 9.5pt; line-height: 1.55; color: #1a1a1a; margin-bottom: 4pt; }
+
+  .pr-exp-item { margin-bottom: 9pt; }
+  .pr-exp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1pt; }
+  .pr-exp-org { font-size: 10.5pt; font-weight: 700; color: #000; }
+  .pr-exp-date { font-size: 8.5pt; color: #666; white-space: nowrap; }
+  .pr-exp-role { font-size: 9pt; color: #444; margin-bottom: 2pt; }
+  .pr-exp-desc { font-size: 9pt; line-height: 1.5; color: #1a1a1a; margin: 0; padding-left: 14pt; }
+  .pr-exp-desc li { margin-bottom: 1pt; }
+
+  .pr-skills-grid { display: flex; flex-wrap: wrap; gap: 3pt 6pt; margin-bottom: 2pt; }
+  .pr-skill-tag {
+    font-size: 8.5pt; padding: 2pt 8pt;
+    border: 0.5pt solid #999; border-radius: 1pt;
+    color: #1a1a1a; white-space: nowrap;
+  }
+
+  .pr-two-col { display: flex; gap: 24pt; }
+  .pr-two-col > div { flex: 1; }
+
+  .pr-honor { font-size: 9pt; line-height: 1.6; color: #1a1a1a; }
+  .pr-honor li { margin-bottom: 1pt; padding-left: 4pt; }
+
+  .pr-footer { margin-top: 12pt; font-size: 7.5pt; color: #999; text-align: center; border-top: 0.5pt solid #ccc; padding-top: 6pt; }
+
+  .pr-green-accent { color: #5a8d00; font-weight: 700; }
+}
+</style>
+</head>
+<body>
+
+<!-- Utility Bar -->
+<div class="utility-bar">
+  <span>CN / EN</span>
+  <span class="sep">|</span>
+  <span>个人看板</span>
+</div>
+
+<!-- Primary Navigation -->
+<nav class="primary-nav" id="navbar">
+  <div class="nav-brand">CHEN ZIXUAN | PORTFOLIO</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">关于我</a>
+    <a href="#projects">项目</a>
+    <a href="#experience">履历</a>
+    <a href="#skills">技能</a>
+  </div>
+  <button class="nav-cta" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">GET STARTED</button>
+  <button class="nav-hamburger" id="hamburgerBtn" aria-label="Menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="mobile-drawer-close" id="drawerClose" aria-label="Close menu">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <a href="#about">关于我</a>
+  <a href="#projects">项目</a>
+  <a href="#experience">履历</a>
+  <a href="#skills">技能</a>
+  <a href="#contact" style="color:var(--nv-green)">GET STARTED</a>
+</div>
+
+<!-- ===== Section 1: Hero ===== -->
+<section class="section section-dark hero" id="hero" style="position:relative;">
+  <video class="hero-bg-video" autoplay loop muted playsinline preload="auto">
+    <source src="微信视频2026-06-25_195528_053.mp4" type="video/mp4">
+  </video>
+  <div class="hero-bg-overlay"></div>
+  <button class="hero-download-btn" onclick="window.print()" title="下载A4单页简历PDF" style="position:relative;z-index:3;">
+    <i class="fa-solid fa-download"></i> 下载PDF简历
+  </button>
+  <div class="section-inner">
+    <div class="hero-left class="">
+      <div class="hero-eyebrow">CLASS OF 2026 / ELECTRICAL ENGINEERING</div>
+      <h1 class="hero-name">陈孜轩</h1>
+      <p class="hero-tagline">电气工程背景的半导体销售与技术客户经理 / 自动化控制工程师</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">预约线上交流</button>
+        <button class="btn-outline-dark" onclick="window.print()">获取完整PDF简历</button>
+      </div>
+    </div>
+    <div class="hero-right class="">
+      <div class="hero-visual">
+        <img src="photo.jpg" alt="陈孜轩个人形象照" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 2: About Me ===== -->
+<section class="section section-white" id="about">
+  <div class="section-inner">
+    <div class="section-header class="">
+      <div class="eyebrow">01 / BIOGRAPHY</div>
+    </div>
+    <div class="about-grid">
+      <div class="about-stats class="">
+        <div class="callout-stat">
+          <div class="stat-number" data-target="15">TOP 15%</div>
+          <div class="stat-label">国家励志奖学金 / 专业学术排名</div>
+        </div>
+        <div class="callout-stat">
+          <div class="stat-number" data-target="95">95%</div>
+          <div class="stat-label">独立编写 PLC 机械臂控制程序稳定性</div>
+        </div>
+      </div>
+      <div class="about-text class="">
+        <p>具备扎实的电气工程专业知识，熟练掌握电路原理、自动化控制及 PLC 编程调试能力。具备极强的自主学习能力与全栈探索精神，对前沿 AI 工具及开源社区保持每日高频追踪。</p>
+        <p>做事认真负责，具备独立解决技术难题的攻坚能力，同时拥有良好的团队协作与文化素养。目前正寻找能够充分发挥「技术 + 商业」双重优势的发展平台，期待以充沛的精力共同成就事业。毕业于<a href="#" class="link-inline">德州学院</a>电气工程及其自动化专业，2026届应届生。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 3: Works & Projects ===== -->
+<section class="section section-soft" id="projects">
+  <div class="section-inner">
+    <div class="section-header class="">
+      <div class="eyebrow">02 / WORKS & PROJECTS</div>
+    </div>
+    <div class="projects-grid">
+      <!-- Project Card 1 -->
+      <div class="project-card class="" tabindex="0">
+        <div class="project-card-img">
+          <canvas id="projCanvas1" width="600" height="338" aria-label="污水处理系统工艺控制仿真图"></canvas>
+        </div>
+        <div class="project-card-body">
+          <span class="badge-tag">THESIS PROJECT</span>
+          <h3 class="project-card-title">基于 PLC 的污水处理系统设计（毕业设计）</h3>
+          <p class="project-card-desc">基于工业可靠性与经济性要求，设计了一套基于西门子 PLC 的工业废水处理控制系统，涵盖 A²/O 工艺控制逻辑与自动化监控方案。</p>
+          <button class="btn-ghost-link">READ DOCUMENTATION <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <!-- Project Card 2 -->
+      <div class="project-card class="" tabindex="0">
+        <div class="project-card-img">
+          <canvas id="projCanvas2" width="600" height="338" aria-label="PLC仿真机械臂梯形图"></canvas>
+        </div>
+        <div class="project-card-body">
+          <span class="badge-tag">PLC SIMULATION</span>
+          <h3 class="project-card-title">PLC 仿真机械臂项目（华清远见）</h3>
+          <p class="project-card-desc">独立完成 I/O 点分配方案设计，基于 PLC 逻辑编写控制代码，实现"抓取-移动-放置"运行稳定性达 95% 的基础控制流程。</p>
+          <button class="btn-ghost-link">READ DOCUMENTATION <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 4: Experience Timeline ===== -->
+<section class="section section-white" id="experience">
+  <div class="section-inner">
+    <div class="section-header class="">
+      <div class="eyebrow">03 / EXPERIENCE & EDUCATION</div>
+    </div>
+    <div class="sub-nav-strip class="">
+      <span>TIMELINE &#10142; EDUCATION & PROFESSIONAL EXPERIENCE</span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item class="">
+        <div class="timeline-date"><div class="timeline-dot"></div>2025.09 - 2025.11</div>
+        <div class="timeline-content">
+          <h3>北京通宇科技有限公司</h3>
+          <h4>电子元件参数检测实习生</h4>
+          <ul>
+            <li>负责原材料及成品的电压、阻值检测，日均检测超 200 件</li>
+            <li>将纸质记录优化为 Excel 分类统计，提升数据查询效率约 30%，实现零错误率</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item class="">
+        <div class="timeline-date"><div class="timeline-dot"></div>2025.08 - 2025.09</div>
+        <div class="timeline-content">
+          <h3>华清远见</h3>
+          <h4>PLC 项目实训生</h4>
+          <ul>
+            <li>主导机械臂控制系统设计，独立完成 I/O 点分配方案</li>
+            <li>协助搭建实验平台硬件框架，基于 PLC 逻辑编写控制代码</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item class="">
+        <div class="timeline-date"><div class="timeline-dot"></div>2022.08 - 2026.05</div>
+        <div class="timeline-content">
+          <h3>德州学院</h3>
+          <h4>电气工程及其自动化 | 本科（2026届应届生）</h4>
+          <ul>
+            <li>核心课程：电路原理、数字电子技术、电力电子技术、电气控制与PLC、自动控制原理等</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item class="">
+        <div class="timeline-date"><div class="timeline-dot"></div>2022 - 2025</div>
+        <div class="timeline-content">
+          <h3>校园经济创业实践</h3>
+          <h4>校园业务负责人 / 组织者</h4>
+          <ul>
+            <li>经营校园经济，招募并组织同学预约具有稀缺性的纪念钞、茅台及高端电子产品</li>
+            <li>具备初级团队管理与商业运营经验</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 5: Skills & Endorsements ===== -->
+<section class="section section-soft" id="skills">
+  <div class="section-inner">
+    <div class="section-header class="">
+      <div class="eyebrow">04 / SKILLS & ENDORSEMENTS</div>
+    </div>
+
+    <!-- Pill Tabs -->
+    <div class="pill-tabs class="" id="pillTabs">
+      <button class="pill-tab active" data-skill="automation">工业自动化</button>
+      <button class="pill-tab" data-skill="simulation">仿真与工程</button>
+      <button class="pill-tab" data-skill="ai">前沿 AI 工具</button>
+      <button class="pill-tab" data-skill="opensource">开源生态</button>
+    </div>
+
+    <!-- Skills Tool Tags Grid -->
+    <div class="skills-tags-grid class="" id="skillsTagsGrid">
+      <div class="skill-tag" data-cat="automation"><i class="fa-solid fa-microchip"></i> TIA Portal</div>
+      <div class="skill-tag" data-cat="automation"><i class="fa-solid fa-code"></i> PLC 编程</div>
+      <div class="skill-tag" data-cat="automation"><i class="fa-solid fa-diagram-project"></i> 梯形图设计</div>
+      <div class="skill-tag" data-cat="automation"><i class="fa-solid fa-plug"></i> I/O 点分配</div>
+      <div class="skill-tag" data-cat="simulation"><i class="fa-solid fa-wave-square"></i> Matlab</div>
+      <div class="skill-tag" data-cat="simulation"><i class="fa-solid fa-bolt"></i> 电路仿真</div>
+      <div class="skill-tag" data-cat="simulation"><i class="fa-solid fa-chart-line"></i> 信号分析</div>
+      <div class="skill-tag" data-cat="simulation"><i class="fa-solid fa-gears"></i> 系统建模</div>
+      <div class="skill-tag" data-cat="ai"><i class="fa-solid fa-robot"></i> Gemini</div>
+      <div class="skill-tag" data-cat="ai"><i class="fa-solid fa-brain"></i> Claude</div>
+      <div class="skill-tag" data-cat="ai"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt 工程</div>
+      <div class="skill-tag" data-cat="ai"><i class="fa-solid fa-file-code"></i> AI 辅助开发</div>
+      <div class="skill-tag" data-cat="opensource"><i class="fa-brands fa-github"></i> GitHub</div>
+      <div class="skill-tag" data-cat="opensource"><i class="fa-solid fa-book-open"></i> 技术追踪</div>
+      <div class="skill-tag" data-cat="opensource"><i class="fa-solid fa-code-fork"></i> 开源协作</div>
+      <div class="skill-tag" data-cat="opensource"><i class="fa-solid fa-magnifying-glass-chart"></i> 代码审查</div>
+    </div>
+
+    <!-- Skills Grid: Chart + Endorsements -->
+    <div class="skills-grid-container">
+      <div class="skills-chart class="">
+        <canvas id="radarChart" width="480" height="480" aria-label="技能雷达图"></canvas>
+      </div>
+      <div class="skills-endorsements">
+        <div class="endorsement-card class="">
+          <div class="endorsement-icon"><i class="fa-solid fa-trophy"></i></div>
+          <h4>2025年全国大学生数学竞赛省二等奖</h4>
+          <blockquote class="endorsement-quote">数学建模与逻辑分析能力突出，具备扎实的工程数学基础。</blockquote>
+        </div>
+        <div class="endorsement-card class="">
+          <div class="endorsement-icon"><i class="fa-solid fa-award"></i></div>
+          <h4>2024年国家励志奖学金（专业前 15%）</h4>
+          <blockquote class="endorsement-quote">连续两年综合测评位列专业前 15%，学业表现持续优异。</blockquote>
+        </div>
+        <div class="endorsement-card class="">
+          <div class="endorsement-icon"><i class="fa-solid fa-certificate"></i></div>
+          <h4>连续 2 年校三好学生（专业前 15%）</h4>
+          <blockquote class="endorsement-quote">综合素质优异，德智体全面发展，获得校级认可。</blockquote>
+        </div>
+        <div class="endorsement-card class="">
+          <div class="endorsement-icon"><i class="fa-solid fa-language"></i></div>
+          <h4>英语四级证书（CET-4）</h4>
+          <blockquote class="endorsement-quote">具备良好的外文文献阅读能力，可流畅阅读英文技术文档。</blockquote>
+        </div>
+        <div class="endorsement-card class="">
+          <div class="endorsement-icon"><i class="fa-solid fa-microchip"></i></div>
+          <h4>博图软件（TIA Portal）熟练操作</h4>
+          <blockquote class="endorsement-quote">熟练掌握西门子 TIA Portal 平台下的 PLC 编程、调试与系统组态。</blockquote>
+        </div>
+        <div class="endorsement-card class="">
+          <div class="endorsement-icon"><i class="fa-solid fa-robot"></i></div>
+          <h4>重度 AI 工具使用者</h4>
+          <blockquote class="endorsement-quote">熟练调用 Gemini / Claude 的 Prompt 工程，将 AI 工具融入日常工作流。</blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 6: Content Output ===== -->
+<section class="section section-white" id="content">
+  <div class="section-inner">
+    <div class="section-header class="">
+      <div class="eyebrow">05 / CONTENT OUTPUT</div>
+    </div>
+    <div class="output-grid">
+      <div class="output-card class="" tabindex="0">
+        <span class="badge-tag">GITHUB</span>
+        <h3>每日追踪开源社区高星自动化作品日志</h3>
+        <p>对 GitHub 的高星作品保持每日阅读了解，覆盖工业自动化、PLC 控制、AI 工具链等前沿开源项目，持续拓展技术视野。</p>
+      </div>
+      <div class="output-card class="" tabindex="0">
+        <span class="badge-tag">CSDN COLUMN</span>
+        <h3>PLC 与自动化控制技术专栏</h3>
+        <p>分享 PLC 编程调试心得、TIA Portal 使用技巧及 AI 辅助工程实践经验，构建个人技术品牌与知识体系。</p>
+      </div>
+      <div class="output-card class="" tabindex="0">
+        <span class="badge-tag">LINKEDIN</span>
+        <h3>半导体 / 工业自动化职业档案</h3>
+        <p>面向半导体销售与技术客户经理（TAM）岗位的领英职业网络，展示工程背景与商业思维的双重竞争力。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 7: CTA Strip + Footer ===== -->
+<section class="cta-strip" id="contact">
+  <div class="section-inner">
+    <h2>准备好开启更高效的工程管理与业务协同了吗？</h2>
+    <div class="cta-buttons class="">
+      <button class="btn-primary">在线预约面试/交流</button>
+      <button class="btn-outline-dark">发送电子邮件</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="section-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>基础资料</h4>
+        <div class="footer-col-links">
+          <a href="#about">关于我</a>
+          <a href="#hero">个人简介</a>
+          <a href="#">联系方式</a>
+          <a href="#">PDF 简历下载</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>核心作品</h4>
+        <div class="footer-col-links">
+          <a href="#projects">污水处理系统</a>
+          <a href="#projects">仿真机械臂</a>
+          <a href="#">项目源码</a>
+          <a href="#">技术文档</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>技术履历</h4>
+        <div class="footer-col-links">
+          <a href="#experience">实习经历</a>
+          <a href="#experience">教育背景</a>
+          <a href="#experience">创业实践</a>
+          <a href="#skills">技能认证</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>平台链接</h4>
+        <div class="footer-col-links">
+          <a href="#">GitHub</a>
+          <a href="#">CSDN 技术专栏</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">微信 / WeChat</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>法律合规</h4>
+        <div class="footer-col-links">
+          <a href="#">隐私政策</a>
+          <a href="#">使用条款</a>
+          <a href="#">Cookie 设置</a>
+          <a href="#">站点地图</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social">
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="WeChat"><i class="fa-brands fa-weixin"></i></a>
+      </div>
+      <div class="footer-locale">Region: CN</div>
+      <div class="footer-legal">
+        &copy; 2026 CHEN ZIXUAN. ALL RIGHTS RESERVED.<br>DESIGN CODE BASED ON NVIDIA MARKETING SYSTEM.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== NAVIGATION ===== */
+const navbar = document.getElementById('navbar');
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileDrawer = document.getElementById('mobileDrawer');
+const drawerClose = document.getElementById('drawerClose');
+const navLinks = document.querySelectorAll('.nav-links a, .mobile-drawer a');
+
+// Sticky nav shadow
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 96);
+});
+
+// Mobile drawer
+hamburgerBtn.addEventListener('click', () => mobileDrawer.classList.add('open'));
+drawerClose.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+navLinks.forEach(link => {
+  link.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+});
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 150) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+/* ===== GSAP + SCROLLTRIGGER ENTRANCE ANIMATIONS ===== */
+gsap.registerPlugin(ScrollTrigger);
+
+// ── HERO: on-load entrance ──
+gsap.from('.hero-left', { y: 70, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.25 });
+gsap.from('.hero-right', { scale: 0.9, opacity: 0, duration: 0.85, ease: 'power3.out', delay: 0.45 });
+gsap.from('.hero-download-btn', { y: -24, opacity: 0, duration: 0.5, ease: 'power2.out', delay: 0.15 });
+
+// ── ABOUT (01 / BIOGRAPHY) ──
+// Eyebrow: hard clip-path mask from left
+gsap.from('#about .eyebrow', {
+  scrollTrigger: { trigger: '#about', start: 'top 78%', toggleActions: 'play none none none' },
+  clipPath: 'inset(0 100% 0 0)', duration: 0.7, ease: 'power3.inOut'
+});
+// Stat callouts: slide up stagger
+gsap.from('#about .callout-stat', {
+  scrollTrigger: { trigger: '#about', start: 'top 70%', toggleActions: 'play none none none' },
+  y: 50, opacity: 0, stagger: 0.14, duration: 0.65, ease: 'power2.out'
+});
+// Paragraphs: slide up stagger
+gsap.from('#about .about-text p', {
+  scrollTrigger: { trigger: '#about', start: 'top 65%', toggleActions: 'play none none none' },
+  y: 36, opacity: 0, stagger: 0.16, duration: 0.6, ease: 'power2.out'
+});
+
+// ── PROJECTS (02 / WORKS & PROJECTS) ──
+// Eyebrow: letter-spacing compress — starts wide, snaps to normal
+gsap.from('#projects .eyebrow', {
+  scrollTrigger: { trigger: '#projects', start: 'top 78%', toggleActions: 'play none none none' },
+  letterSpacing: '0.45em', opacity: 0, duration: 0.85, ease: 'power3.out'
+});
+// Cards: scale+slide stagger from below
+gsap.from('#projects .project-card', {
+  scrollTrigger: { trigger: '#projects .projects-grid', start: 'top 72%', toggleActions: 'play none none none' },
+  y: 70, scale: 0.93, opacity: 0,
+  stagger: 0.16, duration: 0.75, ease: 'power3.out'
+});
+
+// ── EXPERIENCE (03 / EXPERIENCE & EDUCATION) ──
+// Eyebrow: slide from left
+gsap.from('#experience .eyebrow', {
+  scrollTrigger: { trigger: '#experience', start: 'top 78%', toggleActions: 'play none none none' },
+  x: -70, opacity: 0, duration: 0.7, ease: 'power3.out'
+});
+// Sub-nav-strip: slide from left, slight delay
+gsap.from('#experience .sub-nav-strip', {
+  scrollTrigger: { trigger: '#experience', start: 'top 74%', toggleActions: 'play none none none' },
+  x: -50, opacity: 0, duration: 0.55, ease: 'power2.out'
+});
+// Timeline items: stagger from below
+gsap.from('#experience .timeline-item', {
+  scrollTrigger: { trigger: '#experience .timeline', start: 'top 68%', toggleActions: 'play none none none' },
+  y: 55, opacity: 0, stagger: 0.13, duration: 0.65, ease: 'power2.out'
+});
+// Timeline dots: turn green as items enter viewport
+document.querySelectorAll('#experience .timeline-item').forEach(item => {
+  const dot = item.querySelector('.timeline-dot');
+  if (!dot) return;
+  ScrollTrigger.create({
+    trigger: item, start: 'top 55%',
+    onEnter: () => dot.classList.add('active'),
+    onLeaveBack: () => dot.classList.remove('active')
+  });
+});
+
+// ── SKILLS (04 / SKILLS & ENDORSEMENTS) ──
+// Eyebrow: clip-path wipe from top
+gsap.from('#skills .eyebrow', {
+  scrollTrigger: { trigger: '#skills', start: 'top 78%', toggleActions: 'play none none none' },
+  clipPath: 'inset(0 0 100% 0)', duration: 0.7, ease: 'power3.inOut'
+});
+// Pill tabs: pop stagger
+gsap.from('#skills .pill-tab', {
+  scrollTrigger: { trigger: '#skills', start: 'top 72%', toggleActions: 'play none none none' },
+  scale: 0.7, opacity: 0,
+  stagger: 0.06, duration: 0.42, ease: 'back.out(1.5)'
+});
+// Skill tags: grid stagger
+gsap.from('#skills .skill-tag', {
+  scrollTrigger: { trigger: '#skills .skills-tags-grid', start: 'top 70%', toggleActions: 'play none none none' },
+  y: 35, scale: 0.88, opacity: 0,
+  stagger: { each: 0.04, grid: [4, 4], from: 'start' },
+  duration: 0.5, ease: 'power2.out'
+});
+// Radar chart: scale+fade
+gsap.from('#skills .skills-chart', {
+  scrollTrigger: { trigger: '#skills .skills-grid-container', start: 'top 68%', toggleActions: 'play none none none' },
+  scale: 0.82, opacity: 0, duration: 0.85, ease: 'power3.out'
+});
+// Endorsement cards: grid stagger
+gsap.from('#skills .endorsement-card', {
+  scrollTrigger: { trigger: '#skills .skills-grid-container', start: 'top 64%', toggleActions: 'play none none none' },
+  y: 55, opacity: 0,
+  stagger: { each: 0.09, grid: [2, 3], from: 'start' },
+  duration: 0.6, ease: 'power2.out'
+});
+
+// ── CONTENT OUTPUT (05 / CONTENT OUTPUT) ──
+// Eyebrow: clip-path wipe from right
+gsap.from('#content .eyebrow', {
+  scrollTrigger: { trigger: '#content', start: 'top 78%', toggleActions: 'play none none none' },
+  clipPath: 'inset(0 0 0 100%)', duration: 0.7, ease: 'power3.inOut'
+});
+// Cards: rotate+slide stagger
+gsap.from('#content .output-card', {
+  scrollTrigger: { trigger: '#content .output-grid', start: 'top 72%', toggleActions: 'play none none none' },
+  y: 65, scale: 0.9, opacity: 0,
+  stagger: 0.14, duration: 0.7, ease: 'power3.out'
+});
+
+// ── CTA STRIP ──
+gsap.from('#contact h2', {
+  scrollTrigger: { trigger: '#contact', start: 'top 82%', toggleActions: 'play none none none' },
+  y: 45, opacity: 0, duration: 0.7, ease: 'power2.out'
+});
+gsap.from('#contact .btn-primary, #contact .btn-outline-dark', {
+  scrollTrigger: { trigger: '#contact', start: 'top 78%', toggleActions: 'play none none none' },
+  scale: 0.8, opacity: 0,
+  stagger: 0.12, duration: 0.55, ease: 'back.out(1.4)'
+});
+
+// ── FOOTER ──
+gsap.from('.footer-grid', {
+  scrollTrigger: { trigger: '.footer', start: 'top 88%', toggleActions: 'play none none none' },
+  y: 40, opacity: 0, duration: 0.7, ease: 'power2.out'
+});
+
+/* ===== PILL TABS ===== */
+const pillTabs = document.querySelectorAll('.pill-tab');
+const radarCanvas = document.getElementById('radarChart');
+const skillTags = document.querySelectorAll('.skill-tag');
+
+pillTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    pillTabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const skill = tab.dataset.skill;
+    drawRadarChart(radarCanvas, skill);
+
+    // Filter skill tags: show all if none match, otherwise filter
+    skillTags.forEach(tag => {
+      tag.style.display = tag.dataset.cat === skill ? '' : 'none';
+    });
+  });
+});
+
+/* ===== RADAR CHART (Engineering Grid Chart) ===== */
+function drawRadarChart(canvas, highlightSkill) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  const cx = W / 2;
+  const cy = H / 2;
+  const r = Math.min(W, H) * 0.30;
+  const labelOffset = r + 58;
+
+  ctx.clearRect(0, 0, W, H);
+
+  const axes = [
+    { label: '工业自动化', key: 'automation', value: 0.92 },
+    { label: '仿真与工程', key: 'simulation', value: 0.78 },
+    { label: '前沿AI工具', key: 'ai', value: 0.85 },
+    { label: '开源生态',   key: 'opensource', value: 0.80 }
+  ];
+  const count = axes.length;
+  const levels = 5;
+
+  // Draw concentric polygons (grid)
+  for (let lvl = 1; lvl <= levels; lvl++) {
+    const lr = (r / levels) * lvl;
+    ctx.beginPath();
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 / count) * i - Math.PI / 2;
+      const x = cx + lr * Math.cos(angle);
+      const y = cy + lr * Math.sin(angle);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = lvl === levels ? '#cccccc' : '#e0e0e0';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([]);
+    ctx.stroke();
+  }
+
+  // Draw axis lines
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 / count) * i - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
+    ctx.strokeStyle = '#cccccc';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Draw data polygon (hard-edged, no curves)
+  ctx.beginPath();
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 / count) * i - Math.PI / 2;
+    const v = axes[i].value * r;
+    const x = cx + v * Math.cos(angle);
+    const y = cy + v * Math.sin(angle);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(118,185,0,0.12)';
+  ctx.fill();
+  ctx.strokeStyle = '#76b900';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([]);
+  ctx.stroke();
+
+  // Draw data points (small squares, not circles — engineering feel)
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 / count) * i - Math.PI / 2;
+    const v = axes[i].value * r;
+    const px = cx + v * Math.cos(angle);
+    const py = cy + v * Math.sin(angle);
+    ctx.fillStyle = axes[i].key === highlightSkill ? '#76b900' : '#000000';
+    ctx.fillRect(px - 3, py - 3, 6, 6);
+  }
+
+  // Draw axis labels
+  ctx.fillStyle = '#000000';
+  ctx.font = '700 13px Inter, Arial, Helvetica, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 / count) * i - Math.PI / 2;
+    const lr = labelOffset;
+    const x = cx + lr * Math.cos(angle);
+    const y = cy + lr * Math.sin(angle);
+    ctx.fillText(axes[i].label, x, y);
+  }
+
+  // Center decoration: small green square
+  ctx.fillStyle = '#76b900';
+  ctx.fillRect(cx - 4, cy - 4, 8, 8);
+}
+
+/* ===== PROJECT CARD CANVASES ===== */
+(function drawProjectCanvases() {
+  // Canvas 1: Wastewater treatment process diagram
+  const c1 = document.getElementById('projCanvas1');
+  if (c1) {
+    const ctx = c1.getContext('2d');
+    const W = c1.width, H = c1.height;
+    ctx.fillStyle = '#fafafa';
+    ctx.fillRect(0, 0, W, H);
+
+    // Process blocks
+    const blocks = [
+      { x: 0.05, label: '进水', color: '#e0e0e0' },
+      { x: 0.18, label: '格栅', color: '#d5d5d5' },
+      { x: 0.31, label: '厌氧池', color: '#c8e6c9' },
+      { x: 0.44, label: '缺氧池', color: '#c8e6c9' },
+      { x: 0.57, label: '好氧池', color: '#a5d6a7' },
+      { x: 0.70, label: '沉淀池', color: '#d5d5d5' },
+      { x: 0.83, label: '出水', color: '#e0e0e0' },
+    ];
+    const bw = W * 0.095, bh = 60;
+    blocks.forEach((b, i) => {
+      const bx = b.x * W, by = H * 0.3;
+      ctx.fillStyle = b.color;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#999999';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx, by, bw, bh);
+      ctx.fillStyle = '#1a1a1a';
+      ctx.font = '700 10px Inter,Arial,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(b.label, bx + bw / 2, by + bh + 18);
+
+      // Flow arrows between blocks
+      if (i < blocks.length - 1) {
+        const arrowX = bx + bw + 4;
+        ctx.strokeStyle = '#76b900';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(arrowX, by + bh / 2);
+        ctx.lineTo(arrowX + 18, by + bh / 2);
+        ctx.stroke();
+        ctx.fillStyle = '#76b900';
+        ctx.beginPath();
+        ctx.moveTo(arrowX + 18, by + bh / 2 - 4);
+        ctx.lineTo(arrowX + 24, by + bh / 2);
+        ctx.lineTo(arrowX + 18, by + bh / 2 + 4);
+        ctx.fill();
+      }
+    });
+
+    // Title
+    ctx.fillStyle = '#000000';
+    ctx.font = '700 13px Inter,Arial,sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('A²/O 污水处理工艺流程', 20, 26);
+
+    // Corner square
+    ctx.fillStyle = '#76b900';
+    ctx.fillRect(0, 0, 10, 10);
+  }
+
+  // Canvas 2: PLC ladder logic diagram
+  const c2 = document.getElementById('projCanvas2');
+  if (c2) {
+    const ctx = c2.getContext('2d');
+    const W = c2.width, H = c2.height;
+    ctx.fillStyle = '#fafafa';
+    ctx.fillRect(0, 0, W, H);
+
+    // Left rail
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(40, 30); ctx.lineTo(40, H - 30); ctx.stroke();
+    // Right rail
+    ctx.beginPath(); ctx.moveTo(W - 40, 30); ctx.lineTo(W - 40, H - 30); ctx.stroke();
+
+    // Rungs
+    const rungY = [H * 0.2, H * 0.35, H * 0.5, H * 0.65, H * 0.8];
+    rungY.forEach(y => {
+      ctx.strokeStyle = '#555555';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(W - 40, y); ctx.stroke();
+
+      // Contacts (NC) on first 3 rungs
+      if (y !== rungY[rungY.length - 1]) {
+        const cx = 40 + (W - 80) * (0.2 + Math.random() * 0.3);
+        // Two parallel vertical lines = NC contact
+        ctx.strokeStyle = '#1a1a1a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx - 6, y - 10); ctx.lineTo(cx - 6, y + 10); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + 6, y - 10); ctx.lineTo(cx + 6, y + 10); ctx.stroke();
+        // Slash
+        ctx.beginPath(); ctx.moveTo(cx - 6, y + 8); ctx.lineTo(cx + 6, y - 8); ctx.stroke();
+      }
+
+      // Coil (circle) at right side
+      const coilX = W - 120;
+      ctx.strokeStyle = '#76b900';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(coilX, y, 10, 0, Math.PI * 2); ctx.stroke();
+    });
+
+    // Title
+    ctx.fillStyle = '#000000';
+    ctx.font = '700 13px Inter,Arial,sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('PLC 梯形图逻辑 — 机械臂控制', 20, 26);
+
+    // Corner square
+    ctx.fillStyle = '#76b900';
+    ctx.fillRect(0, 0, 10, 10);
+  }
+})();
+
+/* ===== INITIAL SETUP ===== */
+// Draw radar chart
+drawRadarChart(document.getElementById('radarChart'), 'automation');
+
+// Initialize skill tags filter to default (automation)
+skillTags.forEach(tag => {
+  tag.style.display = tag.dataset.cat === 'automation' ? '' : 'none';
+});
+
+/* ===== CONTACT BUTTONS ===== */
+document.querySelectorAll('.btn-primary').forEach(btn => {
+  if (btn.textContent.includes('预约') || btn.textContent.includes('交流')) {
+    btn.addEventListener('click', () => {
+      alert('联系方式\n\n手机：17658501332\n邮箱：738868026@qq.com\n微信：BESTx-number1');
+    });
+  }
+});
+document.querySelectorAll('.btn-outline-dark').forEach(btn => {
+  if (btn.textContent.includes('邮件')) {
+    btn.addEventListener('click', () => {
+      window.location.href = 'mailto:738868026@qq.com';
+    });
+  }
+});
+
+/* ===== FOOTER ACCORDION (MOBILE) ===== */
+document.querySelectorAll('.footer-col h4').forEach(header => {
+  header.addEventListener('click', () => {
+    if (window.innerWidth > 480) return;
+    header.parentElement.classList.toggle('open');
+  });
+});
+</script>
+
+<!-- ===== PRINT-ONLY A4 RESUME ===== -->
+<div id="printResume" style="display:none; font-family:'Inter',Arial,Helvetica,sans-serif; color:#000;">
+
+  <!-- Header -->
+  <h1 class="pr-name">陈孜轩</h1>
+  <p class="pr-title">电气工程及其自动化 | 2026届本科应届生 | 半导体销售 / 技术客户经理（TAM）/ 自动化控制工程师</p>
+  <div class="pr-contact">
+    <span>📞 17658501332</span>
+    <span>✉️ <a href="mailto:738868026@qq.com">738868026@qq.com</a></span>
+    <span>💬 微信：BESTx-number1</span>
+  </div>
+
+  <!-- Professional Summary -->
+  <div class="pr-section-title">个人概述</div>
+  <p class="pr-summary">
+    具备扎实的电气工程与自动化控制专业基础，熟练掌握西门子 PLC 编程调试、TIA Portal 组态及 Matlab 电路仿真。
+    拥有北京通宇科技电子元件检测实习经验（日均检测200+件、零错误率），以及华清远见 PLC 仿真机械臂项目实训经历（独立完成 I/O 分配与控制逻辑编写）。
+    对前沿 AI 工具（Gemini / Claude）及 GitHub 开源社区保持每日追踪，具备快速学习与技术信息检索能力。
+    做事认真负责、具备独立攻坚与团队协作能力，正寻求「技术 + 商业」双重发展的职业平台。
+  </p>
+
+  <!-- Experience -->
+  <div class="pr-section-title">经历与项目</div>
+
+  <div class="pr-exp-item">
+    <div class="pr-exp-header">
+      <span class="pr-exp-org">北京通宇科技有限公司</span>
+      <span class="pr-exp-date">2025.09 – 2025.11</span>
+    </div>
+    <div class="pr-exp-role">电子元件参数检测实习生</div>
+    <ul class="pr-exp-desc">
+      <li>负责原材料及成品的电压、阻值检测，日均检测超 200 件，实习期间保持零错误率</li>
+      <li>将纸质记录流程优化为 Excel 分类统计，数据查询效率提升约 30%</li>
+    </ul>
+  </div>
+
+  <div class="pr-exp-item">
+    <div class="pr-exp-header">
+      <span class="pr-exp-org">基于 PLC 的污水处理系统设计（毕业设计）</span>
+      <span class="pr-exp-date">2025.10 – 2026.05</span>
+    </div>
+    <div class="pr-exp-role">独立设计 · 西门子 PLC + A²/O 工艺</div>
+    <ul class="pr-exp-desc">
+      <li>基于工业可靠性与经济性要求，设计了一套完整的工业废水处理 PLC 控制系统</li>
+      <li>涵盖厌氧-缺氧-好氧（A²/O）工艺控制逻辑与自动化监控方案</li>
+    </ul>
+  </div>
+
+  <div class="pr-exp-item">
+    <div class="pr-exp-header">
+      <span class="pr-exp-org">华清远见 · PLC 仿真机械臂项目</span>
+      <span class="pr-exp-date">2025.08 – 2025.09</span>
+    </div>
+    <div class="pr-exp-role">PLC 项目实训生 · 独立完成核心控制逻辑</div>
+    <ul class="pr-exp-desc">
+      <li>独立完成 I/O 点分配方案设计，基于 PLC 逻辑编写"抓取-移动-放置"控制代码</li>
+      <li>运行稳定性达 95%，协助搭建实验平台硬件框架</li>
+    </ul>
+  </div>
+
+  <!-- Two-column: Skills + Education/Honors -->
+  <div class="pr-section-title">核心技能</div>
+  <div class="pr-skills-grid">
+    <span class="pr-skill-tag">西门子 PLC 编程</span>
+    <span class="pr-skill-tag">TIA Portal 组态</span>
+    <span class="pr-skill-tag">梯形图 / 逻辑设计</span>
+    <span class="pr-skill-tag">I/O 点分配</span>
+    <span class="pr-skill-tag">Matlab 电路仿真</span>
+    <span class="pr-skill-tag">AutoCAD 电气制图</span>
+    <span class="pr-skill-tag">Gemini / Claude Prompt 工程</span>
+    <span class="pr-skill-tag">GitHub 技术追踪</span>
+    <span class="pr-skill-tag">Excel 数据统计</span>
+    <span class="pr-skill-tag">外文文献阅读（CET-4）</span>
+  </div>
+
+  <div class="pr-section-title">教育背景</div>
+  <div class="pr-exp-item">
+    <div class="pr-exp-header">
+      <span class="pr-exp-org">德州学院 · 电气工程及其自动化（本科）</span>
+      <span class="pr-exp-date">2022.08 – 2026.05</span>
+    </div>
+    <div class="pr-exp-role">核心课程：电路原理、数字/电力电子技术、电气控制与PLC、自动控制原理</div>
+  </div>
+
+  <div class="pr-section-title">荣誉与证书</div>
+  <ul class="pr-honor">
+    <li><span class="pr-green-accent">2025</span> 全国大学生数学竞赛省二等奖</li>
+    <li><span class="pr-green-accent">2024</span> 国家励志奖学金（专业排名前 15%）</li>
+    <li><span class="pr-green-accent">2024–2025</span> 连续两年校三好学生（专业前 15%）</li>
+    <li><span class="pr-green-accent">2025</span> 英语四级（CET-4），具备外文技术文档阅读能力</li>
+    <li><span class="pr-green-accent">2022–2025</span> 校园经济创业实践 — 校园业务负责人，具备团队管理与商业运营经验</li>
+  </ul>
+
+  <!-- Links as clickable URLs -->
+  <div class="pr-section-title">在线链接</div>
+  <p class="pr-summary" style="font-size:8.5pt;">
+    GitHub：<a href="https://github.com/">github.com/</a> &nbsp;|&nbsp;
+    LinkedIn：<a href="https://linkedin.com/in/">linkedin.com/in/</a> &nbsp;|&nbsp;
+    CSDN 技术专栏：<a href="https://blog.csdn.net/">blog.csdn.net/</a>
+  </p>
+
+  <div class="pr-footer">
+    © 2026 CHEN ZIXUAN. 本简历由 HTML 网页版自动生成 · 推荐在浏览器中打开 index.html 查看完整互动版本
+  </div>
+</div>
+
+</body>
+</html>
